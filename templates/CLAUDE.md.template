@@ -1,0 +1,56 @@
+# CLAUDE.md — __PROJECT_NAME__
+
+This file provides context to Claude Code agents working in this repository.
+
+## Project Overview
+
+__DESCRIPTION__
+
+- **Repository**: __REPO__
+- **Framework**: __FRAMEWORK__
+- **Production URL**: __PROD_URL__
+
+## Commands
+
+- `__DEV_CMD__` — Start development server
+- `__BUILD_CMD__` — Production build
+- `__TEST_CMD__` — Run all tests
+- `__LINT_CMD__` — Lint code
+- `__TEST_CMD__ --project=chromium` — Run tests (Chromium only, faster)
+
+## Architecture
+
+<!-- Add your project's architecture details here -->
+<!-- Route groups, key directories, database schema, etc. -->
+
+## Testing
+
+- Test framework: Playwright (or update to match your project)
+- Tests directory: `tests/`
+- Base URL defaults to `localhost:3000`, override with `PLAYWRIGHT_BASE_URL`
+- Always start the dev server before running tests
+- Wait at least 8 seconds for the dev server to be ready
+
+## Agent Rules
+
+### For Dev Agents
+- Read this file before making any changes
+- Follow existing code patterns and conventions
+- Run tests and linter before committing
+- Keep changes minimal and focused on the issue
+
+### For QA Agents
+- NEVER modify source code — you are read-only
+- Start the dev server before running tests: `__DEV_CMD__ &` then wait 8 seconds
+- Run tests with: `__TEST_CMD__ --project=chromium`
+- Kill the dev server when done
+
+### For All Agents
+- Stay within the worktree — never cd to a different project
+- Reference issue numbers in commits: `Fixes #<number>`
+- Post status updates as issue comments with your agent tag
+
+## Environment Variables
+
+<!-- List required env vars here, without actual values -->
+<!-- These should be in .env.local which gets copied to worktrees -->
