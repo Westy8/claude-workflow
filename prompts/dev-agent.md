@@ -44,12 +44,17 @@ Run the linter if available:
 npm run lint
 ```
 
-Run the build to catch type errors:
+**MANDATORY: Run the build to catch errors. Do NOT skip this step:**
 ```bash
 npm run build
 ```
 
-Fix any failures before proceeding.
+**If the build fails, you MUST fix the errors before committing.** Common issues:
+- `'use client'` components cannot use `export const dynamic` — that's a server-side directive. Move it to a parent layout or remove it.
+- Pre-render errors with Supabase: pages that use server-side Supabase clients need `export const dynamic = 'force-dynamic'` in a SERVER component (not a `'use client'` component).
+- TypeScript errors: fix all type errors before proceeding.
+
+Fix any failures before proceeding. **Never push code that fails `npm run build`.**
 
 ### 4. Commit and push
 
